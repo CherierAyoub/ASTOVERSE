@@ -1,0 +1,370 @@
+{
+  "Q3": {
+    "quarter": 3,
+    "filename": "kplr008311864-2009350155506_lpd-targ.fits.gz",
+    "filever": "6.1",
+    "channel": 19,
+    "module": 7,
+    "output": 3,
+    "flfrcsap": 0.9171,
+    "crowdsap": 1.0,
+    "shape": [
+      4,
+      7
+    ],
+    "optimal_aperture_pixels": 8,
+    "median_flux_stamp": [
+      [
+        2.404,
+        15.935,
+        161.502,
+        744.999,
+        936.578,
+        328.135,
+        165.301
+      ],
+      [
+        30.04,
+        33.258,
+        1457.126,
+        20799.934,
+        10928.256,
+        1161.491,
+        245.459
+      ],
+      [
+        14.862,
+        25.919,
+        932.619,
+        15727.908,
+        8876.602,
+        1472.458,
+        292.247
+      ],
+      [
+        9.04,
+        8.804,
+        143.355,
+        642.59,
+        874.471,
+        416.05,
+        104.375
+      ]
+    ],
+    "optimal_aperture_mask": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    ],
+    "provenance_note": "Median of QUALITY=0 cadences from original Kepler DR25 Target Pixel File; optimal aperture bit (mask & 2) from APERTURE HDU. Does not independently localize source."
+  },
+  "Q7": {
+    "quarter": 7,
+    "filename": "kplr008311864-2010355172524_lpd-targ.fits.gz",
+    "filever": "6.1",
+    "channel": 19,
+    "module": 7,
+    "output": 3,
+    "flfrcsap": 0.9177,
+    "crowdsap": 1.0,
+    "shape": [
+      4,
+      7
+    ],
+    "optimal_aperture_pixels": 8,
+    "median_flux_stamp": [
+      [
+        2.536,
+        14.764,
+        156.933,
+        778.255,
+        984.768,
+        337.436,
+        166.02
+      ],
+      [
+        30.753,
+        31.04,
+        1441.475,
+        20693.539,
+        11122.79,
+        1165.594,
+        238.322
+      ],
+      [
+        14.7,
+        24.092,
+        881.938,
+        15190.758,
+        8905.007,
+        1450.156,
+        281.873
+      ],
+      [
+        7.171,
+        8.209,
+        142.374,
+        627.559,
+        824.862,
+        398.619,
+        97.686
+      ]
+    ],
+    "optimal_aperture_mask": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    ],
+    "provenance_note": "Median of QUALITY=0 cadences from original Kepler DR25 Target Pixel File; optimal aperture bit (mask & 2) from APERTURE HDU. Does not independently localize source."
+  },
+  "Q11": {
+    "quarter": 11,
+    "filename": "kplr008311864-2012004120508_lpd-targ.fits.gz",
+    "filever": "6.1",
+    "channel": 19,
+    "module": 7,
+    "output": 3,
+    "flfrcsap": 0.9179,
+    "crowdsap": 1.0,
+    "shape": [
+      4,
+      7
+    ],
+    "optimal_aperture_pixels": 8,
+    "median_flux_stamp": [
+      [
+        2.336,
+        14.691,
+        156.779,
+        790.507,
+        997.06,
+        336.901,
+        null
+      ],
+      [
+        30.549,
+        30.764,
+        1446.878,
+        20588.256,
+        11101.686,
+        1160.149,
+        236.036
+      ],
+      [
+        14.9,
+        23.885,
+        861.56,
+        14824.592,
+        8774.553,
+        1432.842,
+        275.76
+      ],
+      [
+        null,
+        8.53,
+        141.864,
+        617.772,
+        804.826,
+        390.283,
+        94.142
+      ]
+    ],
+    "optimal_aperture_mask": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    ],
+    "provenance_note": "Median of QUALITY=0 cadences from original Kepler DR25 Target Pixel File; optimal aperture bit (mask & 2) from APERTURE HDU. Does not independently localize source."
+  },
+  "Q15": {
+    "quarter": 15,
+    "filename": "kplr008311864-2013011073258_lpd-targ.fits.gz",
+    "filever": "6.1",
+    "channel": 19,
+    "module": 7,
+    "output": 3,
+    "flfrcsap": 0.9521,
+    "crowdsap": 1.0,
+    "shape": [
+      4,
+      7
+    ],
+    "optimal_aperture_pixels": 11,
+    "median_flux_stamp": [
+      [
+        1.162,
+        15.405,
+        160.838,
+        769.687,
+        934.758,
+        320.337,
+        null
+      ],
+      [
+        30.564,
+        31.477,
+        1478.057,
+        20421.945,
+        10885.839,
+        1142.08,
+        239.789
+      ],
+      [
+        13.82,
+        24.177,
+        879.094,
+        14731.307,
+        8456.789,
+        1416.926,
+        273.808
+      ],
+      [
+        null,
+        7.974,
+        142.705,
+        616.27,
+        837.197,
+        401.97,
+        98.833
+      ]
+    ],
+    "optimal_aperture_mask": [
+      [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    ],
+    "provenance_note": "Median of QUALITY=0 cadences from original Kepler DR25 Target Pixel File; optimal aperture bit (mask & 2) from APERTURE HDU. Does not independently localize source."
+  }
+}

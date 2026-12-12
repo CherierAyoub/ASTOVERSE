@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AstroVerse – ASTRODETECTIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Special+Elite&family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="art" aria-hidden="true"></div>
+<div class="bh" aria-hidden="true"></div>
+<div class="ring" aria-hidden="true"><img alt="" src="assets/img/endurance-ring-lit.webp"></div>
+<div class="tex"></div><div class="tex2"></div>
+<div class="vig"></div>
+
+<main id="signin" class="view">
+  <form class="card" id="loginForm" novalidate>
+    <div class="brandrow"><span class="xh xl" aria-hidden="true">+ + +</span><img class="logo" alt="" src="assets/img/logo.png"><div class="mark">AstroVerse</div><span class="xh xr" aria-hidden="true">+ + +</span></div>
+    <h1>Challenger access</h1>
+    <p class="lead">Sign in with your team name and the access code issued by an organizer.</p>
+    <div class="field">
+      <label for="teamName">Team name</label>
+      <input id="teamName" type="text" autocomplete="organization" spellcheck="false" placeholder="Cygnus Meridian">
+    </div>
+    <div class="field">
+      <label for="cid">Team access code</label>
+      <input id="cid" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="Enter your team access code">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+    </div>
+    <div class="msg" id="loginMsg" role="alert"></div>
+    <button class="btn" id="loginBtn" type="submit">Sign in</button>
+    <p class="foot">Can’t sign in? Ask an organizer at the help desk.<br><a href="/admin/login">Organizer sign in</a></p>
+    <div class="evt"><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><b id="evDate" style="font-weight:300">13 December</b></span><span><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b id="evOrg" style="font-weight:300">ENSIA</b></span></div>
+  </form>
+</main>
+
+<div id="mission" class="view">
+  <header class="top">
+    <div class="brandrow"><img class="logo" alt="" src="assets/img/logo.png"><div class="mark">AstroVerse</div></div>
+    <ul class="tabs" id="list" aria-label="Phases"></ul>
+    <div class="who">Signed in as <b id="who"></b></div>
+    <div class="count"><small id="cLabel">Awaiting organizer start</small><span id="clock">03:00:00</span></div>
+    <button class="btn ghost" id="out" type="button">Sign out</button>
+  </header>
+  <div class="grid">
+    <aside class="col left" aria-label="Clock, submissions and team findings">
+      <figure class="watch" aria-hidden="true"><svg viewBox="-100 -100 200 200">
+        <defs>
+          <radialGradient id="wd" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#1d1915"/><stop offset="1" stop-color="#040404"/></radialGradient>
+          <linearGradient id="wb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2d3a8"/><stop offset=".5" stop-color="#6a5c3d"/><stop offset="1" stop-color="#d4c08f"/></linearGradient>
+        </defs>
+        <circle r="99" fill="url(#wb)"/><circle r="94" fill="url(#wd)"/>
+        <g id="face"></g>
+        <text class="wl" y="-30">ASTROVERSE</text>
+        <g id="hh"><polygon class="hand" points="-5.5,12 -6,-30 0,-54 6,-30 5.5,12"/><polygon class="lume" points="-2.4,-6 -2.9,-30 0,-45 2.9,-30 2.4,-6"/></g>
+        <g id="mh"><polygon class="hand" points="-4.5,14 -4.6,-48 0,-82 4.6,-48 4.5,14"/><polygon class="lume" points="-1.9,-6 -2.2,-48 0,-72 2.2,-48 1.9,-6"/></g>
+        <g id="sc"><line x1="0" y1="20" x2="0" y2="-84"/><circle r="3.4"/></g>
+        <circle r="3" fill="#25140a"/>
+        <path d="M-70 -52A88 88 0 0 1 20 -86 60 60 0 0 0 -70 -52z" fill="rgba(255,255,255,.05)"/>
+      </svg></figure>
+      <div id="sideLive">
+        <div class="chal" id="chalName">ASTRODETECTIVE</div>
+        <h2>Investigators</h2>
+        <ul class="roster" id="roster"></ul>
+        <h2>Your submissions</h2>
+        <ul class="log" id="log"></ul>
+        <p class="empty" id="empty">No phase submitted yet. Each receipt you earn is pinned here with its time.</p>
+        <h2>Team findings</h2>
+        <form class="findform" id="findForm" novalidate>
+          <label for="findTxt" class="sr" style="position:absolute;left:-9999px">Write what the team has found</label>
+          <textarea id="findTxt" maxlength="400" spellcheck="false" placeholder="Write what the team has found. It gets pinned here."></textarea>
+          <button class="btn ghost" type="submit">Pin it</button>
+        </form>
+        <ul class="finds" id="finds"></ul>
+        <p class="empty" id="findEmpty">Nothing pinned yet. Notes stay on this computer only.</p>
+      </div>
+    </aside>
+    <section class="col case" aria-live="polite">
+      <article class="sheet">
+        <div class="sh-head"><span id="cMeta"></span><span class="stamp" id="cStamp">Open</span></div>
+        <div class="gate" id="gate" hidden></div>
+        <div id="live">
+          <h1 id="cTitle"></h1>
+          <dl class="facts"><div><dt>Filed</dt><dd id="fDate"></dd></div><div><dt>Detective</dt><dd id="fWho"></dd></div><div><dt>Worth</dt><dd id="fPts"></dd></div></dl>
+          <h2>Statement</h2>
+          <div id="cBody"></div>
+          <h2 id="evH">Evidence</h2>
+          <div class="ev-tabs" id="evTabs" role="tablist"></div>
+          <div class="ev-body" id="evBody"></div>
+          <div id="cFiles" class="ex-files"></div>
+          <form id="ansForm" novalidate>
+            <label class="h2">Investigation tasks</label>
+            <div id="questionList" class="question-list"></div>
+            <div class="msg" id="ansMsg" role="status"></div>
+            <button class="btn" id="send" type="submit">Review &amp; submit this phase</button>
+          </form>
+        </div>
+        <div id="alt" hidden></div>
+      </article>
+    </section>
+    <aside class="col side" aria-label="Instruments and hints">
+      <div id="hintLive" class="ide">
+        <div class="ide-win">
+          <div class="ide-title"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b id="ideTitle">hints.ipynb</b></div>
+          <div class="ide-crumb" id="ideCrumb"></div>
+          <div class="ide-body" id="cells"></div>
+          <div class="ide-status"><span id="stLeft">Python 3.11</span><span id="stRight"></span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged plot"><figure><figcaption><span id="lbTitle"></span><span>click or Esc to close</span></figcaption><img alt=""></figure></div>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="js/math.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js?v=database-participant-flow-20261212"></script>
+</body>
+</html>

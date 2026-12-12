@@ -1,0 +1,16 @@
+[
+  { "teamNumber": "01", "teamId": "OBS07-T01", "teamName": "Astrillas", "accessCode": "OBS07-48C1-1438", "members": ["Mouminat Benchibane", "Afrah Zeghilet", "kahlessenane tesnime"] },
+  { "teamNumber": "02", "teamId": "OBS07-T02", "teamName": "Spooka", "accessCode": "OBS07-549C-66AA", "members": ["Zakaria Abdenour Mekki", "Bachir guenoua", "kebas faycel"] },
+  { "teamNumber": "03", "teamId": "OBS07-T03", "teamName": "Stellaris", "accessCode": "OBS07-AABC-2FFC", "members": ["Kawtar Benabdelmoumene", "Hibat Errahmane Gholal", "Khouloud Belhadef"] },
+  { "teamNumber": "04", "teamId": "OBS07-T04", "teamName": "Stars", "accessCode": "OBS07-595D-5F09", "members": ["Hanfoug Mounib", "Sali marwa", "Meriem ghorab"], "emails": { "Hanfoug Mounib": "mounib.hanfoug@ensia.edu.dz" } },
+  { "teamNumber": "05", "teamId": "OBS07-T05", "teamName": "TriNova", "accessCode": "OBS07-67D6-6E1E", "members": ["Roumaissa SMAIL", "Kaouther Imen GHEDFA", "Zineb BERREKIA"] },
+  { "teamNumber": "06", "teamId": "OBS07-T06", "teamName": "vertex", "accessCode": "OBS07-72D8-3C5B", "members": ["Salsabil Laib", "cilia mouhoun", "redhoua ghezlene gasmi"] },
+  { "teamNumber": "07", "teamId": "OBS07-T07", "teamName": "Namik", "accessCode": "OBS07-C32B-DD95", "members": ["MANSOUR BAHAR Zakaria", "CHAIBI Dylane Axel", "TAOURIRT zine eddine"] },
+  { "teamNumber": "08", "teamId": "OBS07-T08", "teamName": "Ch3boob", "accessCode": "OBS07-B061-A457", "members": ["Alaa Belabbas", "Chaima taberkokt", "Houssemeddine chergui"] },
+  { "teamNumber": "09", "teamId": "OBS07-T09", "teamName": "Equinox", "accessCode": "OBS07-CF22-351D", "members": ["Chelihi Manar", "Meriem benmessaoud", "Boussouf Imane"] },
+  { "teamNumber": "10", "teamId": "OBS07-T10", "teamName": "Orion Gang", "accessCode": "OBS07-B58D-BAE9", "members": ["MANAA Mohaned", "Mezigheche Malak Yasmine", "Aya Elatra Hezam"] },
+  { "teamNumber": "11", "teamId": "OBS07-T11", "teamName": "The A2", "accessCode": "OBS07-C9DC-723C", "members": ["Ishak Dib", "Ahmed Thabet mazouz", "Beghou Imed Eddine"] },
+  { "teamNumber": "12", "teamId": "OBS07-T12", "teamName": "Cygnus Meridian", "accessCode": "OBS07-CYGNUS-452", "members": ["Amira Benali", "Youssef Mansouri", "Lina Khelifi"], "isTestTeam": true },
+  { "teamNumber": "13", "teamId": "OBS07-T13", "teamName": "Barycentric Drift", "accessCode": "OBS07-DRIFT-719", "members": ["Karim Ziani", "Nour El Houda", "Sami Bouzid"], "isTestTeam": true },
+  { "teamNumber": "14", "teamId": "OBS07-T14", "teamName": "Aperture Seven", "accessCode": "OBS07-APERTURE-904", "members": ["Rania Hadj", "Mehdi Cherif", "Salma Toumi"], "isTestTeam": true }
+]

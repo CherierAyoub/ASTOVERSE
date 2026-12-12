@@ -1,0 +1,43 @@
+{
+  "script_version": "0.1.0",
+  "retrieved_utc": "2026-12-12T00:10:40.671755+00:00",
+  "target": "KIC 8311864",
+  "kepler_id": 8311864,
+  "mission": "Kepler",
+  "search_products_returned": 18,
+  "fits_files_downloaded": 18,
+  "total_rows_exported": 69778,
+  "source_fits_files": [
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2009131105131_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2009166043257_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2009259160929_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2009350155506_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2010078095331_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2010174085026_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2010265121752_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2010355172524_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2011073133259_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2011177032512_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2011271113734_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2012004120508_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2012088054726_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2012179063303_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2012277125453_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2013011073258_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2013098041711_llc.fits",
+    "mastDownload\\Kepler\\kplr008311864_lc_Q111111111111111111\\kplr008311864-2013131215648_llc.fits"
+  ],
+  "derived_files": [
+    "data\\kepler452\\DERIVED\\kepler452_long_cadence_unfiltered.csv",
+    "data\\kepler452\\DERIVED\\quality_and_coverage_summary.csv",
+    "data\\kepler452\\DOCUMENTATION\\fits_product_manifest.csv"
+  ],
+  "quality_policy": "No quality filtering applied to the exported full CSV. SAP_QUALITY values are retained for explicit downstream decisions.",
+  "flux_policy": "SAP_FLUX and PDCSAP_FLUX are exported separately where present; no automatic selection is made.",
+  "limitations": [
+    "This script retrieves current public MAST products and records their filenames/version metadata.",
+    "Do not assume the exact FITS product release is DR25 until FILEVER and source product metadata have been inspected.",
+    "Do not decode quality bits or remove cadences until the selected Kepler archive documentation and mission rules are applied.",
+    "Candidate event/control windows are organizer-only suggestions derived from a named ephemeris; validate coverage and event timing against the actual data before participant use."
+  ]
+}
