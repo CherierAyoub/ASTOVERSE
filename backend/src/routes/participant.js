@@ -13,9 +13,9 @@ import { loadTpfStamps, queryDatasetChart, queryDatasetRows } from '../services/
 const router = express.Router();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SITE_ROOT = path.resolve(__dirname, '..', '..', '..');
-const HINTS_DIR = path.join(SITE_ROOT, 'hints');
-const PARTICIPANT_CSV = path.join(SITE_ROOT, 'files', 'ASTRODETECTIVE_Participant_Data_Q03_Q07_Q11_Q15.csv');
+const BACKEND_ROOT = path.resolve(__dirname, '..', '..');
+const HINTS_DIR = path.join(BACKEND_ROOT, 'data', 'hints');
+const PARTICIPANT_CSV = path.join(BACKEND_ROOT, 'data', 'participant', 'ASTRODETECTIVE_Participant_Data_Q03_Q07_Q11_Q15.csv');
 
 // Parses hints/hints.js (a JSON object assigned to window.HINTS) once and caches it.
 let cachedHints = null;

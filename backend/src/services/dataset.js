@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'csv-parse/sync';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
-const PARTICIPANT_CSV_PATH = path.join(REPO_ROOT, 'files', 'ASTRODETECTIVE_Participant_Data_Q03_Q07_Q11_Q15.csv');
-const TPF_JSON_PATH = path.join(REPO_ROOT, 'backend', 'data', 'participant', 'tpf_stamps.json');
+const BACKEND_ROOT = path.resolve(__dirname, '..', '..');
+const PARTICIPANT_CSV_PATH = path.join(BACKEND_ROOT, 'data', 'participant', 'ASTRODETECTIVE_Participant_Data_Q03_Q07_Q11_Q15.csv');
+const TPF_JSON_PATH = path.join(BACKEND_ROOT, 'data', 'participant', 'tpf_stamps.json');
 
 let cachedRows = null;
 let cachedTpf = null;

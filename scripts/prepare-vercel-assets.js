@@ -13,6 +13,5 @@ for (const directory of ['css', 'js', 'assets']) {
 }
 
 await fs.copyFile(path.join(root, 'index.html'), path.join(publicDir, 'index.html'));
-await fs.cp(path.join(root, 'organizer-console', 'dist'), path.join(publicDir, 'app-ui'), { recursive: true });
 
-console.log('Prepared participant and organizer static assets for Vercel.');
+console.log('Prepared participant site static assets for Vercel.');

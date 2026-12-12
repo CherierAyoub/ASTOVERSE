@@ -1,14 +1,50 @@
 {
-  "framework": null,
-  "buildCommand": "npm run build",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "backend": {
+      "root": "backend",
+      "framework": "express",
+      "entrypoint": "api/index.js",
+      "buildCommand": "npm run prisma:generate",
+      "functions": {
+        "api/index.js": {
+          "includeFiles": "{data/participant/**,data/hints/**}"
+        }
+      }
+    },
+    "organizer-console": {
+      "root": "organizer-console",
+      "framework": "vite",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist"
+    },
+    "participant-site": {
+      "root": ".",
+      "buildCommand": "node scripts/prepare-vercel-assets.js",
+      "outputDirectory": "public"
+    }
+  },
   "regions": ["fra1"],
   "rewrites": [
-    { "source": "/admin", "destination": "/app-ui/index.html" },
-    { "source": "/admin/:path*", "destination": "/app-ui/index.html" }
-  ],
-  "functions": {
-    "index.js": {
-      "includeFiles": "{files/ASTRODETECTIVE_Participant_Data_Q03_Q07_Q11_Q15.csv,backend/data/participant/tpf_stamps.json,hints/hints.js,hints/out/**}"
+    {
+      "source": "/api/:path*",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/admin",
+      "destination": { "service": "organizer-console", "path": "/index.html" }
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": { "service": "organizer-console", "path": "/index.html" }
+    },
+    {
+      "source": "/app-ui/:path*",
+      "destination": { "service": "organizer-console", "path": "/:path*" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "participant-site" }
     }
-  }
+  ]
 }
