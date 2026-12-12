@@ -8,12 +8,7 @@
   ],
   "functions": {
     "index.js": {
-      "includeFiles": [
-        "files/ASTRODETECTIVE_Participant_Data_Q03_Q07_Q11_Q15.csv",
-        "backend/data/participant/tpf_stamps.json",
-        "hints/hints.js",
-        "hints/out/**"
-      ]
+      "includeFiles": "{files/ASTRODETECTIVE_Participant_Data_Q03_Q07_Q11_Q15.csv,backend/data/participant/tpf_stamps.json,hints/hints.js,hints/out/**}"
     }
   }
 }
