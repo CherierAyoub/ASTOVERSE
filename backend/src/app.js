@@ -43,20 +43,23 @@ export function createApp() {
   app.use('/api', participantRoutes);
   app.use('/api/admin', adminRoutes);
 
-  // ---- Observatory interface (static, allowlisted) ----
-  for (const dir of PUBLIC_DIRS) {
-    app.use(`/${dir}`, express.static(path.join(SITE_ROOT, dir), { index: false, dotfiles: 'ignore' }));
-  }
-  app.use('/app-ui', express.static(APP_BUILD_DIR, { index: false, dotfiles: 'ignore' }));
-  app.get('/', (req, res) => res.sendFile(path.join(SITE_ROOT, 'index.html')));
-  app.get('/index.html', (req, res) => res.sendFile(path.join(SITE_ROOT, 'index.html')));
-  app.get(/^\/admin(?:\/.*)?$/, (req, res) => {
-    res.sendFile(path.join(APP_BUILD_DIR, 'index.html'), (err) => {
-      if (err && !res.headersSent) {
-        res.status(503).type('text').send('Organizer console is not built yet. Run npm run build in organizer-console.');
-      }
+  // Vercel serves generated public/ files from its CDN. Keep Express static
+  // serving for local and single-server deployments only.
+  if (!process.env.VERCEL) {
+    for (const dir of PUBLIC_DIRS) {
+      app.use(`/${dir}`, express.static(path.join(SITE_ROOT, dir), { index: false, dotfiles: 'ignore' }));
+    }
+    app.use('/app-ui', express.static(APP_BUILD_DIR, { index: false, dotfiles: 'ignore' }));
+    app.get('/', (req, res) => res.sendFile(path.join(SITE_ROOT, 'index.html')));
+    app.get('/index.html', (req, res) => res.sendFile(path.join(SITE_ROOT, 'index.html')));
+    app.get(/^\/admin(?:\/.*)?$/, (req, res) => {
+      res.sendFile(path.join(APP_BUILD_DIR, 'index.html'), (err) => {
+        if (err && !res.headersSent) {
+          res.status(503).type('text').send('Organizer console is not built yet. Run npm run build in organizer-console.');
+        }
+      });
     });
-  });
+  }
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
 
