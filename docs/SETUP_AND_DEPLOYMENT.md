@@ -9,14 +9,15 @@ The AstroVerse participant site, organizer console, and API are served from this
 
 ## Local setup
 
-Configure the backend environment and install its dependencies:
+Install the backend dependencies. The repository currently contains a tracked `backend/.env`, so do not put Neon credentials in that file. Set the connection URLs in the PowerShell session before running Prisma or the backend:
 
 ```powershell
 cd backend
-Copy-Item .env.example .env
+$env:DATABASE_URL = "<Neon pooled connection string>"
+$env:DIRECT_URL = "<Neon direct connection string>"
 ```
 
-Edit `backend/.env` before seeding. The admin username is set to `GDGTeam` in the example. Set `ADMIN_SEED_PASSWORD` to the admin ID/password you choose, and set a random `SESSION_SECRET`. For local development, SQLite (`DATABASE_URL="file:./dev.db"`) is ready to use.
+Both URLs must target the same Neon branch and the `astrodetective` database. The pooled URL is for app requests; the direct URL is for Prisma schema operations. PowerShell environment variables override the database setting from `.env` for commands started in this terminal. Also set `ADMIN_SEED_USERNAME` (for example, `GDGTeam`), `ADMIN_SEED_PASSWORD`, and a random `SESSION_SECRET` in your private environment.
 
 Then initialize the backend and database:
 
@@ -25,6 +26,7 @@ npm ci
 npm run prisma:generate
 npm run prisma:push
 npm run seed
+npm run provision:contestants
 ```
 
 Build the organizer console:
@@ -48,7 +50,7 @@ Participant sign-in uses the team name and access code issued by the organizer. 
 
 ## Hosting
 
-Build `organizer-console` during deployment and run `backend` as the web service. Set `PORT` to the port provided by the host and set `HOST=0.0.0.0` when required (the backend uses this as its default). Configure `DATABASE_URL`, `SESSION_SECRET`, `ADMIN_SEED_USERNAME`, `ADMIN_SEED_EMAIL`, and `ADMIN_SEED_PASSWORD` as private deployment environment variables. Use a persistent production database and persistent storage where required; SQLite is suitable for local use and single-instance hosting with a persistent disk. Set `NODE_ENV=production` so session cookies use the secure flag behind HTTPS.
+Build `organizer-console` during deployment and run `backend` as the web service. Set `PORT` to the port provided by the host and `HOST=0.0.0.0` when required (the backend already listens on all interfaces by default). Configure `DATABASE_URL` (Neon pooled), `DIRECT_URL` (Neon direct), `SESSION_SECRET`, `ADMIN_SEED_USERNAME`, `ADMIN_SEED_EMAIL`, and `ADMIN_SEED_PASSWORD` as private deployment environment variables. Set `NODE_ENV=production` so session cookies use the secure flag behind HTTPS. Run `npm run prisma:generate` and `npm run prisma:push` from `backend` as part of initial setup, then seed the event and contestants once.
 
 The service only serves the allowlisted participant assets and the built console. Keep `.env`, the database file, backend source, retrieval data, and organizer answer files private. Do not commit secrets or the production database.
 

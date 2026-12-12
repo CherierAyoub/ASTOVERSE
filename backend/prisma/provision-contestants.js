@@ -105,7 +105,7 @@ async function main() {
       created: plans.filter((entry) => entry.kind === 'create').length,
       alreadyProvisioned: plans.filter((entry) => entry.kind === 'existing').length,
     };
-  });
+  }, { maxWait: 10000, timeout: 30000 });
 
   console.log(`Contestant roster ready: ${result.created} created, ${result.alreadyProvisioned} already present.`);
 }
